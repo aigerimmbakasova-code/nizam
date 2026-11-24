@@ -171,3 +171,9 @@ end $$;
 
 revoke all on function public.is_admin(), public.admin_stats(), public.delete_my_account() from public, anon;
 grant execute on function public.is_admin(), public.admin_stats(), public.delete_my_account() to authenticated;
+
+-- Keep-alive: a tiny public function that a scheduled GitHub job calls every 2 days,
+-- so the free project is never paused for inactivity. It reads no data.
+create or replace function public.ping() returns int
+language sql stable as $$ select 1 $$;
+grant execute on function public.ping() to anon, authenticated;
