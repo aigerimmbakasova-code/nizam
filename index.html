@@ -107,6 +107,7 @@ details p.lb{margin-top:4px;padding-left:.6em}details p{margin:12px 0 0 1.3em;li
 #nav button svg{width:22px;height:22px}#nav button small{font-size:.64rem}#nav button.on{color:var(--fg)}#nav button.on svg{color:var(--ac)}
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:55;width:52px;height:52px;border-radius:14px;font-size:1.7rem;padding:0;background:var(--ac);color:var(--onac);box-shadow:0 6px 18px rgba(0,0,0,.2);line-height:1}
 #fab.hide{display:none}
+.gsiw{display:flex;justify-content:center;min-height:44px}.gsiw>div{margin:0 auto}
 #ntp{position:fixed;inset:0;z-index:97;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}#ntp.hide{display:none}
 #ntpI{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-left,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-right,0px))}
 .hbtns{display:flex;gap:8px;align-items:center}
@@ -416,7 +417,7 @@ function drawOnb(){var t=T[L],x=OX(),cx=CX(),k=SK(),N=STEPS().length,on=function
 if(k==="lang"){q=x.langQ;body='<div class="obig">'+[["en","English"],["ru","Русский"],["tr","Türkçe"],["ky","Кыргызча"]].map(function(z){return bt("l",z[0],z[1],L===z[0])}).join("")+'</div>'}
 else if(k==="acct"){q=cx.aQ;var pol='<a href="privacy.html?l='+L+'" target="_blank" rel="noopener">'+cx.pol+'</a>';
 if(SESS){body='<p class="mut" style="margin:0 0 6px">✓ '+esc(cx.signedAs.replace("{e}",SESS.user.email||""))+'</p>'}
-else{showGo=false;body='<p class="mut" style="margin:0 0 16px;line-height:1.55">'+cx.aSub+'</p>'+(SB?'<button id="oG" class="gbtn" style="width:100%">'+GLOGO+'<span>'+cx.google+'</span></button>':'<p class="mut">'+cx.offline+'</p>')+'<button id="oGuest" class="lnk">'+cx.guest+'</button><p class="mut" style="font-size:.78rem;margin:2px 0 0;text-align:center">'+cx.guestNote+'</p>'}
+else{showGo=false;body='<p class="mut" style="margin:0 0 16px;line-height:1.55">'+cx.aSub+'</p>'+(SB?'<div class="gsiw" data-gsi><button id="oG" class="gbtn" style="width:100%">'+GLOGO+'<span>'+cx.google+'</span></button></div><button class="lnk hide" data-gfb id="oGfb">'+(GALT[L]||GALT.en)+'</button>':'<p class="mut">'+cx.offline+'</p>')+'<button id="oGuest" class="lnk">'+cx.guest+'</button><p class="mut" style="font-size:.78rem;margin:2px 0 0;text-align:center">'+cx.guestNote+'</p>'}
 body+='<p class="mut" style="font-size:.78rem;margin:14px 0 0;text-align:center">'+cx.agree.replace("{p}",pol)+'</p>'}
 else if(k==="name"){q=x.nameQ;body='<label for="oFn">'+x.fn+'</label><input id="oFn" type="text" maxlength="40" autocomplete="given-name" value="'+ea(OBS.fn)+'"><label for="oLn">'+x.ln+'</label><input id="oLn" type="text" maxlength="40" autocomplete="family-name" value="'+ea(OBS.ln)+'">'}
 else if(k==="email"){q=x.emQ;body='<label for="oEm">'+x.em+'</label><input id="oEm" type="email" inputmode="email" maxlength="80" autocomplete="email" value="'+ea(OBS.em)+'"><p class="mut" id="oEmE" style="min-height:1.2em;color:var(--red)">'+(OBS.em&&!emOk(OBS.em.trim())?x.emBad:'')+'</p>'}
@@ -432,7 +433,7 @@ function oGoBtn(){var g=$("oGo");if(g)g.disabled=!oValid()}
 function oNext(){if(!oValid())return;if(OST<STEPS().length-1){OST++;OQ="";drawOnb()}else closeOnb()}
 function closeOnb(){PRF={fn:OBS.fn.trim(),ln:OBS.ln.trim(),em:(SESS&&SESS.user.email)||OBS.em.trim(),g:OBS.g,b:OBS.b,c:OBS.c,o:OBS.o,w:OBS.w,r:PRF.r||Date.now(),d:1,v:2};save();$("onb").classList.add("hide");render();if(G==null)openGoal()}
 $("onb").onclick=function(e){var b=e.target.closest("button");if(!b)return;if(b.id==="oGo"){oNext();return}if(b.id==="oBk"){if(OST>0){OST--;OQ="";drawOnb()}return}
-if(b.id==="oG"){googleIn();return}if(b.id==="oGuest"){OBS.guest=1;oNext();return}
+if(b.id==="oG"||b.id==="oGfb"){googleIn();return}if(b.id==="oGuest"){OBS.guest=1;oNext();return}
 var k=b.dataset.k,v=b.dataset.v;if(!k)return;
 if(k==="l"){L=v;save();render();OST=1;drawOnb();return}
 if(k==="w"){v=+v;var i=OBS.w.indexOf(v);if(i>-1)OBS.w.splice(i,1);else OBS.w.push(v);drawOnb();return}
@@ -519,7 +520,7 @@ lss("nizam_owner",uid);
 if(PRF&&PRF.d&&sess.user.email&&PRF.em!==sess.user.email){PRF.em=sess.user.email;lsave()}
 var pend0=null;try{pend0=JSON.parse(sessionStorage.getItem("nizam_onb")||"null")}catch(e){}
 if(pend0){try{sessionStorage.removeItem("nizam_onb")}catch(e){}if(pend0.l&&T[pend0.l])L=pend0.l;OBS=pend0.o||OBS;var gn=gName(sess.user);if(!OBS.fn)OBS.fn=gn.fn;if(!OBS.ln)OBS.ln=gn.ln;OBS.em=sess.user.email||OBS.em;OST=STEPS().indexOf("name");OQ="";drawOnb();$("onb").classList.remove("hide")}
-else if(onbOpen()){var g2=gName(sess.user);if(!OBS.fn)OBS.fn=g2.fn;if(!OBS.ln)OBS.ln=g2.ln;drawOnb()}
+else if(onbOpen()){var g2=gName(sess.user);if(!OBS.fn)OBS.fn=g2.fn;if(!OBS.ln)OBS.ln=g2.ln;OBS.em=sess.user.email||OBS.em;if(SK()==="acct"){OST=STEPS().indexOf("name");OQ=""}drawOnb()}
 render();qsync(50);
 SB.rpc("is_admin").then(function(r){SY.admin=!!(r&&r.data);if(tab===4)render()},function(){})}
 function googleIn(){if(!SB||!navigator.onLine){xtoast(CX().offline);return}
@@ -532,9 +533,25 @@ if(session&&session.user&&session.user.id!==prev)setTimeout(function(){onSignIn(
 if(!session&&ev==="INITIAL_SESSION"){var p0=null;try{p0=JSON.parse(sessionStorage.getItem("nizam_onb")||"null")}catch(e){}if(p0){try{sessionStorage.removeItem("nizam_onb")}catch(e){}if(p0.l&&T[p0.l])L=p0.l;OBS=p0.o||OBS;OST=STEPS().indexOf("acct");drawOnb();$("onb").classList.remove("hide")}}
 setCloud();if(tab===4)render()})}
 window.addEventListener("online",function(){qsync(500)});
+var GCID="891979981052-g3sae6tdr5h5qfhv6a3fkbqbr27n7je2.apps.googleusercontent.com",GSI={ready:false,raw:null,busy:false};
+var GALT={en:"Having trouble? Sign in on Google’s page",ru:"Не получается? Войти через страницу Google",tr:"Sorun mu var? Google sayfasından giriş yap",ky:"Болбой жатабы? Google баракчасы аркылуу кирүү"};
+function gsiHex(buf){return Array.prototype.map.call(new Uint8Array(buf),function(b){return("0"+b.toString(16)).slice(-2)}).join("")}
+async function gsiInit(){try{if(!SB||!window.google||!google.accounts||!google.accounts.id||!window.crypto||!crypto.subtle)return;
+var a=new Uint8Array(24);crypto.getRandomValues(a);var raw=gsiHex(a),hashed=gsiHex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)));GSI.raw=raw;
+google.accounts.id.initialize({client_id:GCID,callback:gsiCb,nonce:hashed,ux_mode:"popup",auto_select:false,cancel_on_tap_outside:true,itp_support:true,use_fedcm_for_button:true});
+GSI.ready=true;gsiMountAll()}catch(e){GSI.ready=false}}
+function gsiCb(resp){if(!resp||!resp.credential||GSI.busy)return;GSI.busy=true;var raw=GSI.raw;
+SB.auth.signInWithIdToken({provider:"google",token:resp.credential,nonce:raw}).then(function(r){if(r&&r.error){try{console.warn("Nizam sign-in:",r.error.message)}catch(x){}xtoast(CX().syncErr)}},function(){xtoast(CX().offline)}).then(function(){GSI.busy=false;gsiInit()})}
+function gsiMount(el){if(!GSI.ready||el.getAttribute("data-done"))return;el.setAttribute("data-done","1");var w=Math.max(200,Math.min(400,Math.round(el.clientWidth||320)));el.innerHTML="";
+try{google.accounts.id.renderButton(el,{type:"standard",theme:"outline",size:"large",shape:"pill",text:"continue_with",logo_alignment:"center",width:w,locale:L})}catch(e){}
+var fb=el.nextElementSibling;if(fb&&fb.hasAttribute("data-gfb"))fb.classList.remove("hide")}
+function gsiMountAll(){if(!GSI.ready)return;document.querySelectorAll("[data-gsi]:not([data-done])").forEach(gsiMount)}
+try{new MutationObserver(function(){if(GSI.ready)gsiMountAll()}).observe(document.body,{childList:true,subtree:true})}catch(e){}
+if(window.google&&window.google.accounts)gsiInit();
+
 document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")qsync(400)});
 setInterval(function(){qsync(0)},5*60*1000);
-function cloudHTML(){var x=CX();if(!SESS)return '<p class="mut" style="margin:12px 0 0">'+x.cloudOff+'</p>'+(SB?'<button data-a="gin" class="gbtn" style="width:100%;margin-top:10px">'+GLOGO+'<span>'+x.signIn+'</span></button>':'');
+function cloudHTML(){var x=CX();if(!SESS)return '<p class="mut" style="margin:12px 0 0">'+x.cloudOff+'</p>'+(SB?'<div class="gsiw" data-gsi style="margin-top:10px"><button data-a="gin" class="gbtn" style="width:100%">'+GLOGO+'<span>'+x.signIn+'</span></button></div><button data-a="gin" data-gfb class="lnk hide">'+(GALT[L]||GALT.en)+'</button>':'');
 var tl=SY.last?(Date.now()-SY.last<60000?x.now:new Date(SY.last).toLocaleTimeString(L==="ky"?"ky":L,{hour:"2-digit",minute:"2-digit"})):"—";
 return '<p class="mut" style="margin:12px 0 0">☁︎ '+x.cloudOn+'</p><p class="mut" style="margin:4px 0 0;font-size:.8rem">'+esc(x.signedAs.replace("{e}",SESS.user.email||""))+' · '+(SY.busy?x.syncing:SY.err?x.syncErr:x.last.replace("{t}",tl))+'</p>'
 +(SY.admin?'<a class="abtn" href="admin.html">📊 '+x.admin+'</a>':'')
@@ -910,5 +927,6 @@ maybeGoal();
 applyBG();
 render();ms();
 </script>
+<script src="https://accounts.google.com/gsi/client" async defer onload="window.gsiInit&&gsiInit()"></script>
 </body>
 </html>
