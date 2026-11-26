@@ -51,7 +51,7 @@ function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return
 var LAB={gender:{m:"Мужской",f:"Женский",n:"Не указан"},occupation:{s:"Учится",w:"Работает",b:"И то и другое",n:"Ни то ни другое"},purposes:["Вера и поклонение","Учёба","Работа","Здоровье и спорт","Семья и друзья","Баланс в жизни"],langs:{en:"English",ru:"Русский",tr:"Türkçe",ky:"Кыргызча"},spheres:["Духовное","Физическое","Академическое","Социальное","Искусство"]};
 var RN=null;try{RN=new Intl.DisplayNames(["ru"],{type:"region"})}catch(e){}
 function country(c){if(!c)return "—";if(c==="KG")return "Кыргызстан";try{return RN?RN.of(c):c}catch(e){return c}}
-function dt(s){if(!s)return "—";var d=new Date(s);return d.toLocaleDateString("ru",{day:"numeric",month:"short",year:"numeric"})}
+function dt(s){if(!s)return "—";var d=/^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(s+"T12:00:00"):new Date(s);return d.toLocaleDateString("ru",{day:"numeric",month:"short",year:"numeric"})}
 function bars(title,arr,lab,unit){if(!arr||!arr.length)return '<div class="card"><h2>'+title+'</h2><p class="mut">Пока нет данных</p></div>';var mx=Math.max.apply(null,arr.map(function(x){return x.n}))||1;
 return '<div class="card"><h2>'+title+'</h2>'+arr.map(function(x){return '<div class="bar"><span>'+esc(lab(x.k))+'</span><i style="width:'+(x.n/mx*100)+'%"></i><em>'+x.n+(unit||"")+'</em></div>'}).join("")+'</div>'}
 function kpi(l,v){return '<div class="k"><span class="mut">'+l+'</span><b>'+(v==null?"—":v)+'</b></div>'}
