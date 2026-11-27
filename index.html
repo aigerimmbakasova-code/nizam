@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Nizam</title>
 <meta name="description" content="Nizam — a time tracker for five spheres of life: spiritual, physical, academic, social and creative.">
 <meta name="theme-color" content="#f1f2ee" media="(prefers-color-scheme: light)">
@@ -107,6 +107,8 @@ details p.lb{margin-top:4px;padding-left:.6em}details p{margin:12px 0 0 1.3em;li
 #nav button svg{width:22px;height:22px}#nav button small{font-size:.64rem}#nav button.on{color:var(--fg)}#nav button.on svg{color:var(--ac)}
 #fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:55;width:52px;height:52px;border-radius:14px;font-size:1.7rem;padding:0;background:var(--ac);color:var(--onac);box-shadow:0 6px 18px rgba(0,0,0,.2);line-height:1}
 #fab.hide{display:none}
+html,body,button,a,input,select,textarea,label,[data-j],.sec,.blk{touch-action:manipulation}
+@media (max-width:899px){input,select,textarea{font-size:16px!important}}
 #tour{position:fixed;inset:0;z-index:135}#tour.hide{display:none}
 #tourH{position:fixed;border-radius:14px;box-shadow:0 0 0 9999px rgba(10,16,14,.62);transition:all .28s ease;pointer-events:none;outline:2px solid rgba(255,255,255,.85)}
 #tourC{position:fixed;background:var(--card);color:var(--fg);border-radius:16px;padding:16px 16px 12px;box-shadow:0 12px 32px rgba(0,0,0,.3);transition:top .28s ease,left .28s ease}
