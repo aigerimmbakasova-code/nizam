@@ -969,8 +969,8 @@ tr:{title:"Tekrarlanan etkinlikler",sub:"Her hafta aynı saatte yaptığınız e
 ky:{title:"Кайталанма иштер",sub:"Ар жумада бир убакта өтүүчү иштерди кошуңуз. Убакыт өткөндө Nizam сессияны өзү жазып коёт. Ошол күнү өткөрүп жиберсеңиз, ал жазууну өчүрүп коюңуз.",add:"+ Жаңы кайталанма иш",name:"Иш",ph:"Мисалы, Машыгуу",sphere:"Чөйрө",days:"Күндөр",from:"Башталышы",to:"Аягы",save:"Сактоо",cancel:"Жокко чыгаруу",none:"Азырынча кайталанма иштер жок.",eDays:"Жок дегенде бир күн тандаңыз.",eTime:"Аяктоо убактысы башталыштан кийин болушу керек.",hint:"Туруктуу иштер автоматтык түрдө жазылат",open:"Жөндөө",count:"{n} иш",dn:["Жк","Дш","Шш","Шр","Бш","Жм","Иш"]}};
 function RX(){return RCX[L]||RCX.en}
 var ROPEN=false,rForm=null,rDel=null,rErr="";
-function hm(mn){mn=((mn%1440)+1440)%1440;return String(Math.floor(mn/60)).padStart(2,"0")+":"+String(mn%60).padStart(2,"0")}
-function pm(s){var m=/^(\d{1,2}):(\d{2})/.exec(s||"");return m?(+m[1])*60+(+m[2]):null}
+function rHm(mn){mn=((mn%1440)+1440)%1440;return String(Math.floor(mn/60)).padStart(2,"0")+":"+String(mn%60).padStart(2,"0")}
+function rPm(s){var m=/^(\d{1,2}):(\d{2})/.exec(s||"");return m?(+m[1])*60+(+m[2]):null}
 function rgGet(){try{return JSON.parse(lsg("nizam_rgen")||"{}")||{}}catch(e){return {}}}
 function rgPut(g){lss("nizam_rgen",JSON.stringify(g))}
 function rgMark(ids){if(!ids.length)return;var g=rgGet();ids.forEach(function(id){var m=/_(\d{4})(\d{2})(\d{2})$/.exec(id);g[id]=m?new Date(+m[1],+m[2]-1,+m[3]).getTime():Date.now()});rgPut(g)}
@@ -988,7 +988,7 @@ if(ov*2>=r.m*60000)continue;
 data.push({i:id,t:en,s:r.s,m:r.m*60,a:r.a||"",g:L});ids[id]=1;added++}});
 var lim=addDays(today,-75);Object.keys(g).forEach(function(k){if(g[k]<lim)delete g[k]});rgPut(g);
 if(added){data.sort(function(a,b){return a.t-b.t});save();render()}return added}
-function rSum(r){var x=RX(),ord=[1,2,3,4,5,6,0];return ord.filter(function(d){return r.d.indexOf(d)>-1}).map(function(d){return x.dn[d]}).join(", ")+" · "+hm(r.h)+"–"+hm(r.h+r.m)}
+function rSum(r){var x=RX(),ord=[1,2,3,4,5,6,0];return ord.filter(function(d){return r.d.indexOf(d)>-1}).map(function(d){return x.dn[d]}).join(", ")+" · "+rHm(r.h)+"–"+rHm(r.h+r.m)}
 function recurHTML(){var x=RX(),t=T[L],sx=SX(),h='<div class="shd"><button id="rBack">‹ '+sx.back+'</button></div><div class="stit">🔁 '+esc(x.title)+'</div><p class="mut" style="margin:8px 2px 0;line-height:1.55">'+esc(x.sub)+'</p><div class="rlist">';
 if(!RECUR.length&&!rForm)h+='<p class="mut" style="margin:14px 2px">'+esc(x.none)+'</p>';
 RECUR.forEach(function(r){if(rForm&&rForm.i===r.i){h+=rFormHTML();return}
@@ -1000,11 +1000,11 @@ function rFormHTML(){var x=RX(),t=T[L],f=rForm,ord=[1,2,3,4,5,6,0];
 var h='<div class="rform"><label>'+esc(x.name)+'<input id="rNm" maxlength="80" value="'+ea(f.a)+'" placeholder="'+ea(x.ph)+'"></label><div class="rlab">'+esc(x.sphere)+'</div><div class="rsph">';
 [0,1,2,3,4].forEach(function(s){if(s===4&&noArt&&f.s!==4)return;h+='<button class="s'+s+(f.s===s?' on':'')+'" data-rs="'+s+'"><i class="dot" style="background:var(--c)"></i>'+esc(t.s[s])+'</button>'});
 h+='</div><div class="rlab">'+esc(x.days)+'</div><div class="rdays">'+ord.map(function(d){return '<button data-rw="'+d+'" class="'+(f.d.indexOf(d)>-1?'on':'')+'">'+esc(x.dn[d])+'</button>'}).join("")+'</div>';
-h+='<div class="rtm"><label>'+esc(x.from)+'<input type="time" id="rFr" value="'+hm(f.h)+'"></label><label>'+esc(x.to)+'<input type="time" id="rTo" value="'+hm(f.h+f.m)+'"></label></div>';
+h+='<div class="rtm"><label>'+esc(x.from)+'<input type="time" id="rFr" value="'+rHm(f.h)+'"></label><label>'+esc(x.to)+'<input type="time" id="rTo" value="'+rHm(f.h+f.m)+'"></label></div>';
 if(rErr)h+='<p class="rerr">'+esc(rErr)+'</p>';
 return h+'<div class="rbtn"><button id="rCan">'+esc(x.cancel)+'</button><button id="rSv" class="pri">'+esc(x.save)+'</button></div></div>'}
 function drawRecur(){if(ROPEN)$("rcpI").innerHTML=recurHTML()}
-function rKeep(){if(!rForm)return;var n=$("rNm"),a=$("rFr"),b=$("rTo");if(n)rForm.a=n.value;var s=a&&pm(a.value),e=b&&pm(b.value);if(s!=null){var en=(e!=null?e:rForm.h+rForm.m);rForm.h=s;rForm.m=en-s}}
+function rKeep(){if(!rForm)return;var n=$("rNm"),a=$("rFr"),b=$("rTo");if(n)rForm.a=n.value;var s=a&&rPm(a.value),e=b&&rPm(b.value);if(s!=null){var en=(e!=null?e:rForm.h+rForm.m);rForm.h=s;rForm.m=en-s}}
 function openRecur(){ROPEN=true;rForm=null;rDel=null;rErr="";drawRecur();$("rcp").classList.remove("hide");document.body.style.overflow="hidden";try{history.pushState({rcp:1},"")}catch(e){}}
 function closeRecur(fromPop){if(!ROPEN)return;ROPEN=false;$("rcp").classList.add("hide");document.body.style.overflow="";if(!fromPop){try{if(history.state&&history.state.rcp)history.back()}catch(e){}}if(tab===4)render()}
 window.addEventListener("popstate",function(){if(ROPEN)closeRecur(true)});
@@ -1018,7 +1018,7 @@ if(!rForm)return;
 if(d.rs!=null){rKeep();rForm.s=+d.rs;drawRecur();return}
 if(d.rw!=null){rKeep();var w=+d.rw,i=rForm.d.indexOf(w);if(i>-1)rForm.d.splice(i,1);else rForm.d.push(w);rErr="";drawRecur();return}
 if(b.id==="rCan"){rForm=null;rErr="";drawRecur();return}
-if(b.id==="rSv"){var s=pm($("rFr").value),en=pm($("rTo").value);rForm.a=($("rNm").value||"").trim().slice(0,80);
+if(b.id==="rSv"){var s=rPm($("rFr").value),en=rPm($("rTo").value);rForm.a=($("rNm").value||"").trim().slice(0,80);
 if(!rForm.d.length){rErr=x.eDays;drawRecur();return}if(s==null||en==null||en<=s){rKeep();rErr=x.eTime;drawRecur();return}
 var nr={i:rForm.i||uuid(),a:rForm.a,s:rForm.s,d:rForm.d.slice().sort(),h:s,m:en-s,f:Date.now()};
 var old=RECUR.filter(function(q){return q.i===nr.i})[0];if(old){nr.f=old.f||nr.f;RECUR[RECUR.indexOf(old)]=nr}else RECUR.push(nr);
