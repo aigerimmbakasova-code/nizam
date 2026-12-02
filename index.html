@@ -206,7 +206,7 @@ input[type=date]{min-height:48px}
 #fs.hide{display:none}
 #fsName{font-size:.8rem;opacity:.75;margin-bottom:4px;letter-spacing:.3px;font-weight:600}
 #fs{container-type:size}
-#fsClock{font:700 min(20cqw,60cqh)/1 var(--sans);letter-spacing:-.03em;white-space:nowrap}
+#fsClock{font:700 min(15cqw,45cqh)/1 var(--sans);letter-spacing:-.02em;padding-right:.02em;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
 #fsMenu{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(14px,env(safe-area-inset-right,0px));width:26px;height:26px;min-height:26px;padding:0;border-radius:50%;background:rgba(127,127,127,.25);border:1.5px solid currentColor;color:inherit;opacity:.8}
 #fsPop{position:absolute;top:calc(env(safe-area-inset-top,0px) + 50px);right:max(12px,env(safe-area-inset-right,0px));padding:10px;border-radius:16px;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;flex-direction:column;gap:8px;align-items:center;color:#fff}
 #fsPop.hide{display:none}
@@ -231,7 +231,7 @@ html.navc main{margin-left:68px}
 #fab{bottom:28px}
 }
 @media (max-width:260px){main{padding:4px 4px 76px}h1,#hsub{display:none}button{padding:6px;min-height:36px;font-size:.85rem}.sec{min-height:46px;font-size:.8rem;padding:8px 6px}.panel,.card{padding:8px}.clock{font-size:1.9rem}.ctl2 button{min-height:42px}#nav button{min-height:42px}#nav small{display:none}.tg{grid-template-columns:1fr}.tg.n5 .tile2:last-child{grid-column:auto}#hero{width:104px;margin:0 auto 6px}#rt{font-size:1.05rem}#rl,.pl,#quote,#fab,#gl,#dates,header{display:none}.sec{min-height:40px;margin-bottom:4px;gap:8px}.clock{font-size:2.2rem;margin:4px 0 8px}#tName{font-size:.8rem}.ctl4{display:none}#fsBtn,#discard{display:none}}
-@media (orientation:portrait){#fs{inset:auto;top:calc(-1 * env(safe-area-inset-top,0px));left:100vw;width:calc(100vh + env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px));height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
+@media (orientation:portrait){#fs{inset:auto;top:0;left:100vw;width:100vh;width:100dvh;height:100vw;transform-origin:0 0;transform:rotate(90deg)}}
 
 .prog{padding:20px}.prh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 .prbig{font:600 2.3rem/1.1 var(--sans);letter-spacing:-.03em}.prlab{font-size:.82rem;color:var(--mut);font-weight:600}
