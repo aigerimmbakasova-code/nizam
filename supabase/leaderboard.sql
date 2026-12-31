@@ -1,5 +1,5 @@
 -- ============================================================
--- Leaderboards for everyone: top people today / this week / this month.
+-- Leaderboards for everyone: top 10 people today / this week / this month.
 -- Shown: first name + last initial, total time and hours per sphere.
 -- People can switch themselves off (profiles.lb). Nothing else is shared.
 -- Run once in the Supabase SQL editor. Safe to run again.
@@ -43,7 +43,7 @@ begin
     group by p.id, p.first_name, p.last_name
     having sum(e.seconds) > 0
     order by t desc
-    limit 100) x);
+    limit 10) x);
 end $$;
 
 revoke all on function public.my_lb(), public.set_lb(boolean), public.leaderboard(bigint, bigint) from public, anon;
