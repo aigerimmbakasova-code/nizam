@@ -1081,7 +1081,7 @@ GR.code=lsg("nizam_join")||"";
 function wkStart(off){var t=sod(Date.now()),d=new Date(t).getDay();return addDays(t,-((d+6)%7)+7*off)}
 function wkLab(off){var a=wkStart(off),b=addDays(a,6),lc={en:"en",ru:"ru",tr:"tr",ky:"ky"}[L]||"en";function f(x,o){try{return new Date(x).toLocaleDateString(lc,o)}catch(e){return new Date(x).toLocaleDateString("ru",o)}}
 var same=new Date(a).getMonth()===new Date(b).getMonth();return (same?new Date(a).getDate():f(a,{day:"numeric",month:"short"}))+" – "+f(b,{day:"numeric",month:"short"})}
-function gErr(e){var m=String((e&&e.message)||e||""),x=GX().err;for(var k in x)if(m.indexOf(k)>-1)return x[k];return x.net}
+function gErr(e){var m=String((e&&e.message)||e||""),x=GX().err;for(var k in x)if(k!=="net"&&m.indexOf(k)>-1)return x[k];try{console.warn("groups",e)}catch(z){}if(/Failed to fetch|NetworkError|Load failed|network/i.test(m)||!m)return x.net;if(/Could not find the function|PGRST202|schema cache|does not exist/i.test(m))return "Server setup missing: run supabase/groups.sql ("+m.slice(0,60)+")";return "Error: "+m.slice(0,90)}
 async function gList(){if(!SB||!SESS)return;try{var r=await SB.rpc("my_groups");if(r.error)throw r.error;GR.list=r.data||[];if(GR.list.length&&!GR.list.some(function(g){return g.id===GR.sel})){GR.sel=GR.list[0].id;lss("nizam_grp",GR.sel)}if(!GR.list.length)GR.sel=null}catch(e){GR.err=gErr(e);if(!GR.list)GR.list=[]}}
 async function gBoard(off){if(!GR.sel)return null;var a=wkStart(off),b=addDays(a,7),k=GR.sel+"|"+a;var r=await SB.rpc("group_board",{p_group:GR.sel,p_from:a,p_to:b});if(r.error)throw r.error;GR.b[k]=r.data||[];return GR.b[k]}
 function gCached(off){return GR.sel?GR.b[GR.sel+"|"+wkStart(off)]:null}
