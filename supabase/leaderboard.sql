@@ -24,7 +24,7 @@ create or replace function public.leaderboard(p_from bigint, p_to bigint) return
 language plpgsql stable security definer set search_path = public as $$
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
-  if p_to <= p_from or p_to - p_from > 32 * 86400000 then raise exception 'bad range'; end if;
+  if p_to <= p_from or p_to - p_from > 32 * 86400000::bigint then raise exception 'bad range'; end if;
   return (select coalesce(jsonb_agg(x order by x.t desc, x.nm), '[]') from (
     select (p.id = auth.uid()) as me,
            coalesce(nullif(btrim(coalesce(btrim(p.first_name), '') ||
