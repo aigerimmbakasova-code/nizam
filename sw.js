@@ -1,6 +1,6 @@
 // Hasat Ölçer service worker: makes the app open offline.
 // Bump VERSION whenever you change index.html so phones pick up the new version.
-const VERSION = "nizam-v61";
+const VERSION = "nizam-v62";
 const CORE = [
   "./",
   "./index.html",
