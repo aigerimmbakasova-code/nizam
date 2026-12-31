@@ -1112,13 +1112,13 @@ var rows=GR.b[GR.p];h+='<div class="sh" style="margin:6px 2px 10px">'+x["t"+GR.p
 h+='<div class="gleg">'+ORD.map(function(i){return '<span><i class="dot" style="background:var(--c'+(i+1)+')"></i>'+esc(T[L].s[i])+'</span>'}).join("")+'</div>';
 if(rows)h+=rows.length?'<div class="glist">'+gRows(rows,true)+'</div>':'<p class="mut">'+x.none+'</p>';else h+='<p class="mut">'+x.loading+'</p>';
 if(GR.err)h+='<p class="gerr">'+esc(GR.err)+'</p>';
-h+='<div class="panel" style="text-align:left;margin-top:14px"><button data-g="lb" style="width:100%;display:flex;justify-content:space-between"'+(GR.lb===null?' disabled':'')+'><span>'+x.show+'</span><span>'+(GR.lb===false?x.off:x.on)+'</span></button><button data-g="rf" class="lnk" style="margin-top:8px"'+(GR.busy?' disabled':'')+'>'+x.refresh+'</button></div>';
+h+='<div style="text-align:center;margin-top:14px"><button data-g="rf" class="lnk"'+(GR.busy?' disabled':'')+'>'+x.refresh+'</button></div>';
 el.innerHTML=h;if(rows===undefined&&!GR.busy&&!GR.tried[GR.p])lbLoad(true)}
 $("pGrp").onclick=async function(e){var b=e.target.closest("[data-g],[data-gp]");if(!b)return;var a=b.dataset.g;
 if(b.dataset.gp){GR.p=b.dataset.gp;GR.tried={};drawGroups(true);return}
 if(a==="gin"){googleIn();return}
 if(a==="rf"){GR.tried={};lbLoad(true);return}
-if(a==="lb"&&GR.lb!==null&&!GR.busy){var want=!GR.lb;GR.busy=true;try{var q=await SB.rpc("set_lb",{p_on:want});if(q.error)throw q.error;GR.lb=want;GR.b={}}catch(er){GR.err=gErr(er)}GR.busy=false;GR.tried={};drawGroups(true)}};
+};
 var _setTab0=setTab;setTab=function(n){if(n===1)n=2;_setTab0(n);if(n===5&&SESS){GR.b={};GR.tried={};drawGroups(true)}};
 
 $("ntp").onclick=function(ev){var b=ev.target.closest("button");if(!b)return;

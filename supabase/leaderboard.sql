@@ -39,7 +39,7 @@ begin
     from entries e
     join profiles p on p.id = e.user_id
     where not e.deleted and e.ended_at >= p_from and e.ended_at < p_to
-      and (p.lb or p.id = auth.uid())
+
     group by p.id, p.first_name, p.last_name
     having sum(e.seconds) > 0
     order by t desc
