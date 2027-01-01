@@ -377,7 +377,7 @@ body.reping #rep{position:static!important;overflow:visible!important;background
 <label id="lWhen"></label><input id="mDt" type="datetime-local">
 <label id="lDur"></label>
 <div class="dur"><button id="mm15">−15</button><button id="mm1">−1</button><b id="mDur"></b><button id="mp1">+1</button><button id="mp15">+15</button></div>
-<label id="lAct"></label><input id="mAct" type="text" maxlength="40" autocomplete="off"><div class="chips" id="mCh"></div>
+<label id="lAct"></label><input id="mAct" type="text" maxlength="40" autocomplete="off"><div class="chips" id="mCh"></div><p id="mErr" class="rerr hide"></p>
 <div class="ctl2"><button id="mCancel"></button><button id="mSave" class="pri"></button></div>
 </div></div>
 <div id="toast" class="hide"></div>
@@ -1176,13 +1176,16 @@ function mChips(){var d=$("mCh");d.innerHTML="";sugg(mS,$("mAct").value).forEach
 function drawAdd(){var t=T[L];$("mTitle").textContent=t.add;$("lSec").textContent=t.sph;$("lWhen").textContent=t.when;$("lDur").textContent=t.dur;$("lAct").textContent=t.ask;$("mAct").placeholder=t.ph;$("mSave").textContent=t.save;$("mCancel").textContent=t.cancel;
 $("mS").innerHTML=ORD.map(function(i){var n=t.s[i];return (noArt&&i===4)?"":'<button data-i="'+i+'"'+(i===mS?' style="background:color-mix(in srgb,var(--c'+(i+1)+') 28%,var(--bg));border-color:var(--c'+(i+1)+')"':"")+'>'+t.ic[i]+" "+n+'</button>'}).join("");
 $("mDur").textContent=pad(Math.floor(mD/60))+":"+pad(mD%60);mChips()}
-function openAdd(){$("mDt").value=iso(Date.now()-mD*60000);$("mAct").value="";drawAdd();$("add").classList.remove("hide")}
-function mAdj(n){mD=Math.min(1440,Math.max(1,mD+n));$("mDur").textContent=pad(Math.floor(mD/60))+":"+pad(mD%60)}
+function openAdd(){mD=Math.min(mD,600);mErr("");$("mDt").max=iso(Date.now());$("mDt").value=iso(Date.now()-mD*60000);$("mAct").value="";drawAdd();$("add").classList.remove("hide")}
+var MLIM={en:{fut:"You can’t log time in the future. Pick a start time that has already passed.",max:"A single entry can be at most 10 hours."},ru:{fut:"Нельзя записывать время в будущем. Выберите время, которое уже прошло.",max:"Одна запись не может быть длиннее 10 часов."},tr:{fut:"Gelecekteki bir zamana kayıt girilemez. Geçmişte bir başlangıç saati seçin.",max:"Tek seferde en fazla 10 saat girilebilir."},ky:{fut:"Келечектеги убакытка жазуу киргизүүгө болбойт. Өтүп кеткен убакытты тандаңыз.",max:"Бир жазуу эң көбү 10 саат болушу мүмкүн."}};
+function mErr(k){var e=$("mErr");if(!k){e.classList.add("hide");e.textContent="";return}e.textContent=(MLIM[L]||MLIM.en)[k];e.classList.remove("hide")}
+function mAdj(n){mErr("");if(n>0&&mD+n>600)mErr("max");mD=Math.min(600,Math.max(1,mD+n));$("mDur").textContent=pad(Math.floor(mD/60))+":"+pad(mD%60)}
 $("fab").onclick=openAdd;$("mCancel").onclick=function(){$("add").classList.add("hide")};
 $("mS").onclick=function(e){var b=e.target.closest("button");if(b){mS=+b.dataset.i;drawAdd()}};
 $("mm15").onclick=function(){mAdj(-15)};$("mm1").onclick=function(){mAdj(-1)};$("mp1").onclick=function(){mAdj(1)};$("mp15").onclick=function(){mAdj(15)};
 $("mAct").oninput=mChips;
-$("mSave").onclick=function(){var st=new Date($("mDt").value).getTime();if(isNaN(st))st=Date.now()-mD*60000;data.push({t:st+mD*60000,s:mS,m:mD*60,a:$("mAct").value.trim(),g:L});data.sort(function(a,b){return a.t-b.t});save();dsel=sod(st);mon=new Date(new Date(st).getFullYear(),new Date(st).getMonth(),1).getTime();$("add").classList.add("hide");render()};
+$("mDt").onchange=function(){mErr("")};
+$("mSave").onclick=function(){var st=new Date($("mDt").value).getTime();if(isNaN(st))st=Date.now()-mD*60000;if(mD>600){mErr("max");return}if(st+mD*60000>Date.now()+60000){mErr("fut");return}mErr("");data.push({t:st+mD*60000,s:mS,m:mD*60,a:$("mAct").value.trim(),g:L});data.sort(function(a,b){return a.t-b.t});save();dsel=sod(st);mon=new Date(new Date(st).getFullYear(),new Date(st).getMonth(),1).getTime();$("add").classList.add("hide");render()};
 /* fullscreen backgrounds: [image, size, text colour] */
 var BG=[["none","cover","#fff"],
 ["linear-gradient(165deg,#ffe6ee,#f9bcd2 60%,#eaa6c8)","cover","#5b2a47"],
