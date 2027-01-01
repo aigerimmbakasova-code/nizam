@@ -138,6 +138,16 @@ details p.lb{margin-top:4px;padding-left:.6em}details p{margin:12px 0 0 1.3em;li
 .pdone span{color:var(--mut);text-decoration:line-through}
 .pdel{flex:none;background:transparent;color:var(--mut);min-height:30px;padding:2px 8px;font-size:.8rem}.pdel.arm{background:var(--red);color:#fff}
 .padd{display:flex;gap:6px;margin-top:10px}.padd input{flex:1;min-width:0;padding:9px 11px}.padd button{min-height:42px;padding:6px 12px}
+
+@media (min-width:900px){#plpI{max-width:1700px}.pgrid.pg5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.pg5 .pcol{padding:10px}.pg5 .pit{gap:5px}.pg5 .pit span{font-size:.88rem}.pg5 .padd{flex-wrap:wrap}.pg5 .padd input{flex:1 1 100%}.pg5 .padd button{flex:1}.pg5 .prt{padding:2px 6px;min-height:30px}.pg5 .pdel{padding:2px 5px}}
+.pvt{margin-top:12px}.psn{display:block;font-style:normal;font-size:.72rem;color:var(--mut)}.plist{margin-top:14px}
+.pfa{margin-top:12px}.pfa select{flex:0 1 40%;min-width:0;padding:9px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit}
+.pmw{overflow-x:auto;margin-top:14px;background:var(--card);border:1px solid var(--bd);border-radius:14px;-webkit-overflow-scrolling:touch}
+.pmt{border-collapse:separate;border-spacing:0;min-width:100%}.pmt th,.pmt td{padding:0;text-align:center;border-top:1px solid var(--bd)}.pmt thead th{border-top:0}
+.pmt th{font-size:.72rem;color:var(--mut);font-weight:600;height:32px;min-width:32px}.pmt .we{background:color-mix(in srgb,var(--mut) 7%,transparent)}.pmt .tdy{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--fg)}
+.pmt .pmn{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;min-width:150px;max-width:150px;width:150px;padding:4px 6px 4px 10px;border-right:1px solid var(--bd)}
+.pmc{display:flex;align-items:center;gap:6px}.pmc .dot{margin:0;background:var(--c);flex:none}.pmc span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere;font-size:.85rem;line-height:1.25}.pmc small{color:var(--mut);font-size:.7rem;flex:none}.pmc .pdel{min-height:26px;padding:0 5px}
+.pmk{position:relative;box-sizing:border-box;width:26px;height:26px;min-height:26px;padding:0;margin:3px;border-radius:8px;border:1.5px solid color-mix(in srgb,var(--c) 60%,var(--bd));background:transparent}.pmk.on{background:var(--c);border-color:var(--c)}.pmk.on::after{content:"";position:absolute;left:8px;top:3px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .pidt{background:transparent;color:var(--ac);min-height:34px;padding:4px 2px;margin-top:6px;font-size:.88rem}
 .pids{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.pids button{background:transparent;border:1px dashed var(--bd);border-radius:999px;min-height:32px;padding:4px 10px;font-size:.8rem;font-weight:500;text-align:left;color:var(--fg)}
 html.fson,html.fson body{background:#000!important;overflow:hidden}
@@ -960,69 +970,73 @@ var PLX={en:{title:"Plan",head:"My plan for {y}",sub:"What do you want to do thi
 ru:{title:"План",head:"Мой план на {y} год",sub:"Что вы хотите сделать в этом году в каждой сфере? Добавьте цели и отмечайте их, когда выполните.",ph:"Добавить цель…",add:"Добавить",ideas:"Идеи",done:"Выполнено {d} из {n}",edit:"Изменить",save:"Сохранить"},
 tr:{title:"Plan",head:"{y} yılı planım",sub:"Bu yıl her alanda neler yapmak istiyorsunuz? Hedeflerinizi ekleyin, yaptıkça işaretleyin.",ph:"Hedef ekle…",add:"Ekle",ideas:"Öneriler",done:"{n} hedeften {d} tanesi tamamlandı",edit:"Düzenle",save:"Kaydet"},
 ky:{title:"План",head:"{y}-жылга планым",sub:"Бул жылы ар бир чөйрөдө эмнелерди кылгыңыз келет? Максаттарды кошуп, аткарганда белгилеп туруңуз.",ph:"Максат кошуу…",add:"Кошуу",ideas:"Идеялар",done:"{n} максаттын {d} аткарылды",edit:"Өзгөртүү",save:"Сактоо"}};
-var PLIDEAS={
-tr:[["İslami eserler okumak","Vakıf işleri, hayır işlerine vakit ayırmak","Sohbet dinlemek ve sohbet yapmak","Kur’an, hadis ezberi, okuması ve tekrarı","Belli bir zaman ve sayı belirleyip zikir yapmak","İbadetlerde rutinler (dua, namaz, tefekkür)"],
-["İdman yapmak","Yeme-içme, oruç ve uyku ile ilgili uygulamalar","Vücut sağlığını korumak (diş temizliği, genel temizlik)","Dopamin temizliği yapmak"],
-["Okul derslerine girmek","Kitap okumak","Ders vermek","Belgesel izlemek","Yazmak","İhtisasına dair iş yapmak","Danışmanlık vermek","Sunum yapmak","Kitap tahlil ve müzakerelerine katılmak","Çalıştay düzenlemek veya katılmak","Çocuk yetiştirmek (çocuklarla nitelikli oyun, kitap, etkinlik)"],
-["Ana dil ve ikinci-üçüncü dilleri öğrenmek, geliştirmek","Edebiyat okumak","Hitabet / diksiyon geliştirmek","Öğrenci görüşmelerinde nitelikli zaman","Hoca ile nitelikli zaman","Davet ve tebliğe süre ayırmak","Etkinlik düzenlemek / etkinliklere katılmak","İnsanların dertlerini çözmek için zaman ayırmak","Arkadaşlarla hoş zaman","Ekiplerle müze, cami, türbe ziyaretleri","Aile ve akraba ziyaretleri"],
-["Sanat ve zanaata düzenli vakit ayırmak","Hat sanatı öğrenmek","Resim / çizim","El işi"]],
-ru:[["Читать исламские книги","Время для вакфа и благотворительности","Слушать и проводить беседы (сохбет)","Заучивать, читать и повторять Коран и хадисы","Зикр в определённое время и определённое количество раз","Постоянство в поклонении (дуа, намаз, размышление)"],
-["Тренировки","Правильное питание, пост и сон","Забота о здоровье (чистка зубов, чистота)","Дофаминовый детокс"],
-["Посещать занятия","Читать книги","Преподавать","Смотреть документальные фильмы","Писать","Работать по своей специальности","Консультировать","Выступать с презентациями","Участвовать в разборах и обсуждениях книг","Организовывать семинары или участвовать в них","Воспитывать детей (игры, чтение, занятия с детьми)"],
-["Учить и развивать родной и второй-третий языки","Читать художественную литературу","Развивать ораторское мастерство и дикцию","Качественное время со студентами","Качественное время с учителем","Время для призыва (давата)","Организовывать мероприятия / участвовать в них","Помогать людям решать их проблемы","Хорошее время с друзьями","Поездки с командой в музеи, мечети, к святым местам","Навещать семью и родственников"],
-["Регулярно уделять время искусству и ремеслу","Учиться каллиграфии","Рисование","Рукоделие"]],
-en:[["Read Islamic works","Time for charity and community work","Listen to and give Islamic talks (sohbet)","Memorize, read and review Quran and hadith","Dhikr at a set time and count","Steady routines in worship (dua, prayer, reflection)"],
-["Work out","Healthy habits in eating, fasting and sleep","Look after your health (dental care, cleanliness)","Dopamine detox"],
-["Attend classes","Read books","Teach","Watch documentaries","Write","Work in your field","Give advice / consulting","Give presentations","Join book reviews and discussions","Organize or join workshops","Raise children (quality play, reading and activities)"],
-["Learn and improve your native and second-third languages","Read literature","Improve public speaking and diction","Quality time with students","Quality time with your teacher","Time for dawah","Organize or join events","Help people solve their problems","Good time with friends","Team visits to museums, mosques and historic places","Visit family and relatives"],
-["Make regular time for art and crafts","Learn calligraphy","Painting / drawing","Handicrafts"]],
-ky:[["Исламий китептерди окуу","Вакф жана кайрымдуулук иштерине убакыт бөлүү","Сохбет угуу жана өткөрүү","Куран жана хадис жаттоо, окуу жана кайталоо","Белгилүү убакытта жана санда зикир кылуу","Ибадатта туруктуулук (дуба, намаз, ой жүгүртүү)"],
-["Машыгуу","Тамактануу, орозо жана уйку боюнча адаттар","Ден соолукка кам көрүү (тиш тазалоо, тазалык)","Дофамин детокс"],
-["Сабактарга катышуу","Китеп окуу","Сабак берүү","Документалдык тасмаларды көрүү","Жазуу","Адистигиң боюнча иштөө","Кеңеш берүү","Презентация жасоо","Китеп талкууларына катышуу","Семинар уюштуруу же катышуу","Бала тарбиялоо (балдар менен оюн, китеп, иш-чара)"],
-["Эне тилин жана экинчи-үчүнчү тилдерди үйрөнүү, өнүктүрүү","Көркөм адабият окуу","Чечендик жана дикцияны өнүктүрүү","Студенттер менен сапаттуу убакыт","Устат менен сапаттуу убакыт","Даватка убакыт бөлүү","Иш-чараларды уюштуруу / катышуу","Адамдардын көйгөйлөрүн чечүүгө убакыт бөлүү","Достор менен жакшы убакыт","Команда менен музей, мечит, тарыхый жерлерге баруу","Үй-бүлөгө жана туугандарга баруу"],
-["Искусство жана кол өнөрчүлүккө туруктуу убакыт бөлүү","Каллиграфия үйрөнүү","Сүрөт тартуу","Кол өнөрчүлүк"]]};
 var PLY=new Date().getFullYear(),POPEN=false,pEdit=null,pDel=null,pIdea={},pDraft={};
 function PLXX(){return PLX[L]||PLX.en}
 function pList(){return PLANS[PLY]||(PLANS[PLY]=[])}
-function planHTML(){var x=PLXX(),t=T[L],sx=SX(),all=PLANS[PLY]||[],dn=all.filter(function(p){return p.d}).length,ideas=PLIDEAS[L]||PLIDEAS.en;
-var h='<div class="shd"><button id="pBack">‹ '+sx.back+'</button></div><div class="pyr"><button id="pPrev" aria-label="previous year">‹</button><div class="stit">🎯 '+esc(x.head.replace("{y}",PLY))+'</div><button id="pNext" aria-label="next year">›</button></div><p class="mut" style="margin:6px 2px 0">'+x.sub+'</p>'+(all.length?'<p class="mut" style="margin:6px 2px 0;font-weight:700">'+x.done.replace("{d}",dn).replace("{n}",all.length)+'</p>':'')+'<div class="pgrid">';
-ORD.forEach(function(s){if(s===4&&noArt)return;var items=all.filter(function(p){return p.s===s}),have={};items.forEach(function(p){have[p.x.toLowerCase()]=1});
+var PV=(function(){try{return localStorage.getItem("nizam_pv")||"c"}catch(e){return"c"}})(),PM={y:new Date().getFullYear(),m:new Date().getMonth()},pSel=null,pScr=1;
+var PVX={en:{c:"Spheres",l:"List",m:"Month",ms:"Daily routines: tick each day of the month.",me:"No routines yet. Add your first one below.",ph:"Add a routine…",none:"Nothing here yet. Add your first item below."},ru:{c:"Сферы",l:"Список",m:"Месяц",ms:"Ежедневные рутины: отмечайте каждый день месяца.",me:"Пока нет рутин. Добавьте первую ниже.",ph:"Добавить рутину…",none:"Пока пусто. Добавьте первую цель ниже."},tr:{c:"Alanlar",l:"Liste",m:"Ay",ms:"Günlük rutinler: ayın her günü tik atın.",me:"Henüz rutin yok. İlkini aşağıdan ekle.",ph:"Rutin ekle…",none:"Henüz boş. İlk hedefi aşağıdan ekle."},ky:{c:"Чөйрөлөр",l:"Тизме",m:"Ай",ms:"Күнүмдүк адаттар: айдын ар бир күнүн белгилеңиз.",me:"Азырынча адаттар жок. Биринчисин төмөндөн кошуңуз.",ph:"Адат кошуу…",none:"Азырынча бош. Биринчи максатты төмөндөн кошуңуз."}};
+function PVXX(){return PVX[L]||PVX.en}
+function pMonthName(){var r;try{r=new Date(PM.y,PM.m,1).toLocaleDateString(L,{month:"long",year:"numeric"})}catch(e){r=PM.y+"-"+pad(PM.m+1)}return r.charAt(0).toUpperCase()+r.slice(1)}
+function pRow(p,x,sx,tag){var t=T[L],st=' style="--c:var(--c'+(p.s+1)+')"';
+if(pEdit===p.i)return '<div class="pit"'+st+'><input id="pEd" value="'+ea(p.x)+'" maxlength="200"><button data-ps="'+ea(p.i)+'" class="pri">'+x.save+'</button></div>';
+return '<div class="pit'+(p.d?' pdone':'')+'"'+st+'><button class="pck'+(p.d?' on':'')+'" data-pt="'+ea(p.i)+'" aria-label="done"></button><span data-pe="'+ea(p.i)+'">'+esc(p.x)+(tag?'<em class="psn">'+esc(t.s[p.s])+'</em>':'')+'</span><button class="prt'+(p.r?' on':'')+'" data-pr="'+ea(p.i)+'" title="'+ea((RTX[L]||RTX.en).tip)+'" aria-label="routine">↻'+(p.r?'<small>'+rtYear(p.i,PLY)+'</small>':'')+'</button><button class="pdel'+(pDel===p.i?' arm':'')+'" data-pd="'+ea(p.i)+'" aria-label="delete">'+(pDel===p.i?sx.del:'✕')+'</button></div>'}
+function pAddForm(x,v,ph){var t=T[L],cur=pSel==null?ORD[0]:pSel;return '<div class="padd pfa"><select id="pSel" aria-label="sphere">'+ORD.map(function(s){return '<option value="'+s+'"'+(cur===s?' selected':'')+'>'+esc(t.s[s])+'</option>'}).join("")+'</select><input data-pal="1" placeholder="'+ea(ph)+'" maxlength="200" value="'+ea(pDraft.L||"")+'"><button data-pbl="1">'+x.add+'</button></div>'}
+function monthHTML(x,v,sx){var y=PM.y,m=PM.m,dim=new Date(y,m+1,0).getDate(),td=rtKey(),t=T[L],items=rtItems(),h='';
+var mk=function(d){return y+"-"+pad(m+1)+"-"+pad(d)};
+h+='<div class="pmw"><table class="pmt"><thead><tr><th class="pmn"></th>';
+for(var d=1;d<=dim;d++){var w=new Date(y,m,d).getDay();h+='<th class="'+(mk(d)===td?'tdy':'')+(w===0||w===6?' we':'')+'">'+d+'</th>'}
+h+='</tr></thead><tbody>';
+items.forEach(function(p){var n=0,row='';for(var d=1;d<=dim;d++){var k=mk(d),on=(RLOG[k]||[]).indexOf(p.i)>-1;if(on)n++;var w=new Date(y,m,d).getDay();row+='<td class="'+(k===td?'tdy':'')+(w===0||w===6?' we':'')+'"><button class="pmk'+(on?' on':'')+'" data-mc="'+ea(p.i)+'" data-md="'+k+'" aria-label="'+d+'"></button></td>'}
+h+='<tr style="--c:var(--c'+(p.s+1)+')"><td class="pmn"><div class="pmc"><i class="dot"></i><span title="'+ea(p.x)+'">'+esc(p.x)+'</span><small>'+n+'/'+dim+'</small><button class="pdel'+(pDel===p.i?' arm':'')+'" data-pd="'+ea(p.i)+'" aria-label="delete">'+(pDel===p.i?sx.del:'✕')+'</button></div></td>'+row+'</tr>'});
+h+='</tbody></table></div>';
+if(!items.length)h+='<p class="mut" style="margin:14px 2px 0">'+v.me+'</p>';
+return h+pAddForm(x,v,v.ph)}
+function planHTML(){var x=PLXX(),v=PVXX(),t=T[L],sx=SX(),all=PLANS[PLY]||[],dn=all.filter(function(p){return p.d}).length,mo=PV==="m";
+var ttl=mo?pMonthName():x.head.replace("{y}",PLY);
+var h='<div class="shd"><button id="pBack">‹ '+sx.back+'</button></div><div class="pyr"><button id="pPrev" aria-label="previous">‹</button><div class="stit">'+(mo?'🗓 ':'🎯 ')+esc(ttl)+'</div><button id="pNext" aria-label="next">›</button></div>';
+h+='<div class="gtabs pvt">'+[["c",v.c],["l",v.l],["m",v.m]].map(function(a){return '<button data-pv="'+a[0]+'" class="'+(PV===a[0]?'on':'')+'">'+a[1]+'</button>'}).join("")+'</div>';
+if(mo)return h+'<p class="mut" style="margin:4px 2px 0">'+v.ms+'</p>'+monthHTML(x,v,sx);
+h+='<p class="mut" style="margin:6px 2px 0">'+x.sub+'</p>'+(all.length?'<p class="mut" style="margin:6px 2px 0;font-weight:700">'+x.done.replace("{d}",dn).replace("{n}",all.length)+'</p>':'');
+if(PV==="l"){var ls=all.slice().sort(function(a,b){return (a.c||0)-(b.c||0)});
+h+='<div class="pcol plist" style="--c:var(--ac)">'+(ls.length?ls.map(function(p){return pRow(p,x,sx,1)}).join(""):'<p class="mut" style="margin:4px 0 8px">'+v.none+'</p>')+pAddForm(x,v,x.ph)+'</div>';return h}
+h+='<div class="pgrid pg5">';
+ORD.forEach(function(s){var items=all.filter(function(p){return p.s===s});
 h+='<div class="pcol s'+s+'"><div class="phd"><i class="dot" style="background:var(--c)"></i>'+esc(t.s[s])+(items.length?'<span class="mut">'+items.filter(function(p){return p.d}).length+'/'+items.length+'</span>':'')+'</div>';
-items.forEach(function(p){if(pEdit===p.i){h+='<div class="pit"><input id="pEd" value="'+ea(p.x)+'" maxlength="200"><button data-ps="'+ea(p.i)+'" class="pri">'+x.save+'</button></div>';return}
-h+='<div class="pit'+(p.d?' pdone':'')+'"><button class="pck'+(p.d?' on':'')+'" data-pt="'+ea(p.i)+'" aria-label="done"></button><span data-pe="'+ea(p.i)+'">'+esc(p.x)+'</span><button class="prt'+(p.r?' on':'')+'" data-pr="'+ea(p.i)+'" title="'+ea((RTX[L]||RTX.en).tip)+'" aria-label="routine">↻'+(p.r?'<small>'+rtYear(p.i,PLY)+'</small>':'')+'</button><button class="pdel'+(pDel===p.i?' arm':'')+'" data-pd="'+ea(p.i)+'" aria-label="delete">'+(pDel===p.i?sx.del:'✕')+'</button></div>'});
-h+='<div class="padd"><input data-pa="'+s+'" placeholder="'+ea(x.ph)+'" maxlength="200" value="'+ea(pDraft[s]||"")+'"><button data-pb="'+s+'">'+x.add+'</button></div>';
-var idl=(ideas[s]||[]).filter(function(z){return !have[z.toLowerCase()]});
-if(idl.length)h+='<button class="pidt" data-pi="'+s+'">'+(pIdea[s]?'▾ ':'▸ ')+x.ideas+'</button>'+(pIdea[s]?'<div class="pids">'+idl.map(function(z){return '<button data-pz="'+s+'">+ '+esc(z)+'</button>'}).join("")+'</div>':'');
-h+='</div>'});
+items.forEach(function(p){h+=pRow(p,x,sx,0)});
+h+='<div class="padd"><input data-pa="'+s+'" placeholder="'+ea(x.ph)+'" maxlength="200" value="'+ea(pDraft[s]||"")+'"><button data-pb="'+s+'">'+x.add+'</button></div></div>'});
 return h+'</div>'}
 var RTX={en:{t:"Today’s routines",d:"days",tip:"Daily routine: tick it off on the home screen"},ru:{t:"Рутины на сегодня",d:"дн.",tip:"Ежедневная рутина: отмечайте галочкой на главном экране"},tr:{t:"Bugünün rutinleri",d:"gün",tip:"Günlük rutin: ana ekranda tik atın"},ky:{t:"Бүгүнкү адаттар",d:"күн",tip:"Күн сайын: башкы экранда белгилеңиз"}};
 function rtKey(d){d=d||new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
-function rtItems(){return (PLANS[new Date().getFullYear()]||[]).filter(function(p){return p.r})}
+function rtItems(){var o=[],seen={};Object.keys(PLANS).sort().forEach(function(y){(PLANS[y]||[]).forEach(function(p){if(p.r&&!seen[p.i]){seen[p.i]=1;o.push(p)}})});var oi={};ORD.forEach(function(q,i){oi[q]=i});return o.sort(function(a,b){return (oi[a.s]-oi[b.s])||((a.c||0)-(b.c||0))})}
 function rtDone(id){return (RLOG[rtKey()]||[]).indexOf(id)>-1}
 function rtYear(id,y){var n=0,k;y=String(y||new Date().getFullYear());for(k in RLOG)if(k.indexOf(y)===0&&RLOG[k].indexOf(id)>-1)n++;return n}
-function rtToggle(id){var k=rtKey(),a=RLOG[k]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);if(a.length)RLOG[k]=a;else delete RLOG[k];save()}
+function rtToggle(id,k){k=k||rtKey();var a=RLOG[k]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);if(a.length)RLOG[k]=a;else delete RLOG[k];save()}
 function drawRtn(){var el=$("rtn");if(!el)return;var it=rtItems();if(!it.length){el.classList.add("hide");el.innerHTML="";return}var x=RTX[L]||RTX.en,n=it.filter(function(p){return rtDone(p.i)}).length;el.classList.remove("hide");el.innerHTML='<div class="rth"><b>'+x.t+'</b><span>'+n+'/'+it.length+'</span></div>'+it.map(function(p){var dn=rtDone(p.i);return '<button class="rti'+(dn?' on':'')+'" style="--c:var(--c'+(p.s+1)+')" data-rt="'+ea(p.i)+'"><i class="rck"></i><span>'+esc(p.x)+'</span><em>'+rtYear(p.i)+' '+x.d+'</em></button>'}).join("")}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rt]");if(!b)return;rtToggle(b.dataset.rt);drawRtn()});
-function drawPlan(){if(POPEN)$("plpI").innerHTML=planHTML()}
-function pFind(id){var l=PLANS[PLY]||[];for(var i=0;i<l.length;i++)if(l[i].i===id)return l[i];return null}
+function drawPlan(){if(!POPEN)return;var w=document.querySelector("#plp .pmw"),sl=w?w.scrollLeft:0,rt=$("plp"),st=rt.scrollTop;$("plpI").innerHTML=planHTML();rt.scrollTop=st;var n=document.querySelector("#plp .pmw");if(n){if(pScr){pScr=0;var c=n.querySelector("th.tdy");n.scrollLeft=c?Math.max(0,c.offsetLeft-n.clientWidth/2+15):0}else n.scrollLeft=sl}}
+function pFind(id){for(var y in PLANS){var l=PLANS[y]||[];for(var i=0;i<l.length;i++)if(l[i].i===id)return l[i]}return null}
+function pAddAny(txt,r){txt=(txt||"").trim().slice(0,200);if(!txt)return;var e=$("pSel"),sp=e?+e.value:ORD[0];if(isNaN(sp))sp=ORD[0];pSel=sp;var y=PV==="m"?PM.y:PLY,o={i:uuid(),s:sp,x:txt,d:0,c:Date.now()};if(r)o.r=1;(PLANS[y]||(PLANS[y]=[])).push(o);save()}
 function pAdd(s,txt){txt=(txt||"").trim().slice(0,200);if(!txt)return;pList().push({i:uuid(),s:s,x:txt,d:0,c:Date.now()});save()}
-function openPlan(){POPEN=true;pEdit=null;pDel=null;drawPlan();$("plp").classList.remove("hide");document.body.style.overflow="hidden";try{history.pushState({plp:1},"")}catch(e){}}
+function openPlan(){POPEN=true;pScr=1;pEdit=null;pDel=null;drawPlan();$("plp").classList.remove("hide");document.body.style.overflow="hidden";try{history.pushState({plp:1},"")}catch(e){}}
 function closePlan(fromPop){if(!POPEN)return;POPEN=false;$("plp").classList.add("hide");document.body.style.overflow="";if(!fromPop){try{if(history.state&&history.state.plp)history.back()}catch(e){}}}
 window.addEventListener("popstate",function(){if(POPEN)closePlan(true)});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&POPEN&&!TS)closePlan()});
 $("pBtn").onclick=openPlan;
 $("plp").onclick=function(e){var b=e.target.closest("button,[data-pe]");if(!b)return;var d=b.dataset;
-if(b.id==="pBack"){closePlan();return}if(b.id==="pPrev"){PLY--;pEdit=null;drawPlan();return}if(b.id==="pNext"){PLY++;pEdit=null;drawPlan();return}
+if(b.id==="pBack"){closePlan();return}if(b.id==="pPrev"){if(PV==="m"){PM.m--;if(PM.m<0){PM.m=11;PM.y--}pScr=1}else PLY--;pEdit=null;drawPlan();return}if(b.id==="pNext"){if(PV==="m"){PM.m++;if(PM.m>11){PM.m=0;PM.y++}pScr=1}else PLY++;pEdit=null;drawPlan();return}
+if(d.pv){PV=d.pv;try{localStorage.setItem("nizam_pv",PV)}catch(e){}pEdit=null;pDel=null;pScr=1;drawPlan();return}
+if(d.mc){rtToggle(d.mc,d.md);drawPlan();drawRtn();return}
+if(d.pbl!=null){var ii=document.querySelector("#plp [data-pal]");pAddAny(ii&&ii.value,PV==="m");pDraft.L="";drawPlan();drawRtn();var ni2=document.querySelector("#plp [data-pal]");if(ni2)ni2.focus();return}
 if(d.pr){var rq=pFind(d.pr);if(rq){rq.r=rq.r?0:1;save();drawPlan();drawRtn()}return}
 if(d.pt){var p=pFind(d.pt);if(p){p.d=p.d?0:1;save();drawPlan()}return}
 if(d.pe){pEdit=d.pe;pDel=null;drawPlan();var ed=$("pEd");if(ed){ed.focus();ed.setSelectionRange(ed.value.length,ed.value.length)}return}
 if(d.ps){var q=pFind(d.ps),v=($("pEd").value||"").trim();if(q&&v){q.x=v.slice(0,200);save()}pEdit=null;drawPlan();return}
-if(d.pd){if(pDel!==d.pd){pDel=d.pd;drawPlan();setTimeout(function(){if(pDel){pDel=null;drawPlan()}},4000);return}var did=pDel;PLANS[PLY]=pList().filter(function(p){return p.i!==did});pDel=null;save();drawPlan();return}
+if(d.pd){if(pDel!==d.pd){pDel=d.pd;drawPlan();setTimeout(function(){if(pDel){pDel=null;drawPlan()}},4000);return}var did=pDel;for(var yy in PLANS)PLANS[yy]=(PLANS[yy]||[]).filter(function(p){return p.i!==did});pDel=null;save();drawPlan();drawRtn();return}
 if(d.pb!=null){var s=+d.pb,inp=document.querySelector('#plp [data-pa="'+s+'"]');pAdd(s,inp&&inp.value);pDraft[s]="";drawPlan();var ni=document.querySelector('#plp [data-pa="'+s+'"]');if(ni)ni.focus();return}
-if(d.pi!=null){pIdea[d.pi]=!pIdea[d.pi];drawPlan();return}
-if(d.pz!=null){pAdd(+d.pz,b.textContent.replace(/^\+\s*/,""));drawPlan();return}};
-$("plp").addEventListener("input",function(e){var a=e.target.dataset&&e.target.dataset.pa;if(a!=null)pDraft[a]=e.target.value});
-$("plp").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var t=e.target;if(t.dataset&&t.dataset.pa!=null){e.preventDefault();var s=+t.dataset.pa;pAdd(s,t.value);pDraft[s]="";drawPlan();var ni=document.querySelector('#plp [data-pa="'+s+'"]');if(ni)ni.focus()}else if(t.id==="pEd"){e.preventDefault();var b=document.querySelector("#plp [data-ps]");if(b)b.click()}});
+};
+$("plp").addEventListener("input",function(e){var ds=e.target.dataset||{};if(ds.pa!=null)pDraft[ds.pa]=e.target.value;if(ds.pal!=null)pDraft.L=e.target.value});
+$("plp").addEventListener("change",function(e){if(e.target.id==="pSel")pSel=+e.target.value});
+$("plp").addEventListener("keydown",function(e){if(e.key!=="Enter")return;var t=e.target;if(t.dataset&&t.dataset.pa!=null){e.preventDefault();var s=+t.dataset.pa;pAdd(s,t.value);pDraft[s]="";drawPlan();var ni=document.querySelector('#plp [data-pa="'+s+'"]');if(ni)ni.focus()}else if(t.dataset&&t.dataset.pal!=null){e.preventDefault();pAddAny(t.value,PV==="m");pDraft.L="";drawPlan();drawRtn();var n3=document.querySelector("#plp [data-pal]");if(n3)n3.focus()}else if(t.id==="pEd"){e.preventDefault();var b=document.querySelector("#plp [data-ps]");if(b)b.click()}});
 var RCX={en:{title:"Recurring activities",sub:"Add activities that happen at the same time every week. When the time has passed, Hasat Ölçer logs the session for you. If you skipped it that day, just delete that session.",add:"+ New recurring activity",name:"Activity",ph:"e.g. Workout",sphere:"Sphere",days:"Days",from:"From",to:"To",save:"Save",cancel:"Cancel",none:"No recurring activities yet.",eDays:"Choose at least one day.",eTime:"The end time must be after the start time.",hint:"Log your regular activities automatically",open:"Set up",count:"{n} active",dn:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]},
 ru:{title:"Повторяющиеся занятия",sub:"Добавьте занятия, которые проходят в одно и то же время каждую неделю. Когда время пройдёт, Hasat Ölçer сам запишет сессию. Если в этот день вы пропустили, просто удалите эту запись.",add:"+ Новое повторяющееся занятие",name:"Занятие",ph:"Например, Тренировка",sphere:"Сфера",days:"Дни",from:"С",to:"До",save:"Сохранить",cancel:"Отмена",none:"Пока нет повторяющихся занятий.",eDays:"Выберите хотя бы один день.",eTime:"Время окончания должно быть позже начала.",hint:"Регулярные занятия записываются автоматически",open:"Настроить",count:"Активно: {n}",dn:["Вс","Пн","Вт","Ср","Чт","Пт","Сб"]},
 tr:{title:"Tekrarlanan etkinlikler",sub:"Her hafta aynı saatte yaptığınız etkinlikleri ekleyin. Saati geçince Hasat Ölçer o oturumu sizin yerinize kaydeder. O gün yapmadıysanız kaydı silmeniz yeterli.",add:"+ Yeni tekrarlanan etkinlik",name:"Etkinlik",ph:"Örn. İdman",sphere:"Alan",days:"Günler",from:"Başlangıç",to:"Bitiş",save:"Kaydet",cancel:"İptal",none:"Henüz tekrarlanan etkinlik yok.",eDays:"En az bir gün seçin.",eTime:"Bitiş saati başlangıçtan sonra olmalı.",hint:"Düzenli etkinlikleri otomatik kaydet",open:"Ayarla",count:"{n} etkinlik",dn:["Paz","Pzt","Sal","Çar","Per","Cum","Cmt"]},
