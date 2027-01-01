@@ -1105,7 +1105,6 @@ function gErr(e){var m=String((e&&e.message)||e||"");try{console.warn("leaderboa
 async function lbLoad(sy){if(!SB||!SESS||GR.busy)return;GR.busy=true;GR.err="";drawGroups(true);var pd=GR.p;GR.tried[pd]=1;try{if(sy){try{await sync()}catch(e){}}var r=lbRange(pd),q=await SB.rpc("leaderboard",{p_from:r[0],p_to:r[1]});if(q.error)throw q.error;GR.b[pd]=(q.data||[]).slice(0,10);if(GR.lb===null){var m=await SB.rpc("my_lb");if(!m.error)GR.lb=!!m.data}}catch(e){GR.err=gErr(e)}GR.busy=false;drawGroups(true)}
 function drawGroups(force){var el=$("pGrp");if(!el||tab!==5)return;var x=GX(),h="";
 if(!SB){el.innerHTML='<p class="mut">'+x.offline+'</p>';return}
-h+='<p class="mut gintro">'+x.intro+'</p>';
 if(!SESS){el.innerHTML=h+'<div class="panel" style="text-align:left"><p style="margin:0 0 10px">'+x.signin+'</p><div class="gsiw" data-gsi><button data-g="gin" class="gbtn" style="width:100%">'+GLOGO+'<span>'+CX().signIn+'</span></button></div></div>';return}
 h+='<div class="gtabs">'+[["d",x.pD],["w",x.pW],["m",x.pM]].map(function(a){return '<button data-gp="'+a[0]+'" class="'+(GR.p===a[0]?'on':'')+'">'+a[1]+'</button>'}).join("")+'</div>';
 var rows=GR.b[GR.p];h+='<div class="sh" style="margin:6px 2px 10px">'+x["t"+GR.p.toUpperCase()]+'</div>';
