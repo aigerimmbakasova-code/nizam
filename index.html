@@ -140,7 +140,7 @@ details p.lb{margin-top:4px;padding-left:.6em}details p{margin:12px 0 0 1.3em;li
 .padd{display:flex;gap:6px;margin-top:10px}.padd input{flex:1;min-width:0;padding:9px 11px}.padd button{min-height:42px;padding:6px 12px}
 
 @media (min-width:900px){#plpI{max-width:1700px}.pgrid.pg5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.pg5 .pcol{padding:10px}.pg5 .pit{gap:5px}.pg5 .pit span{font-size:.88rem}.pg5 .padd{flex-wrap:wrap}.pg5 .padd input{flex:1 1 100%}.pg5 .padd button{flex:1}.pg5 .prt{padding:2px 6px;min-height:30px}.pg5 .pdel{padding:2px 5px}}
-.pvt{margin-top:12px}.psn{display:block;font-style:normal;font-size:.72rem;color:var(--mut)}.plist{margin-top:14px}
+.phint{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--fg);font-size:.88rem;line-height:1.45}.pvt{margin-top:12px}.psn{display:block;font-style:normal;font-size:.72rem;color:var(--mut)}.plist{margin-top:14px}
 .pfa{margin-top:12px}.pfa select{flex:0 1 40%;min-width:0;padding:9px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit}
 .pmw{overflow-x:auto;margin-top:14px;background:var(--card);border:1px solid var(--bd);border-radius:14px;-webkit-overflow-scrolling:touch}
 .pmt{border-collapse:separate;border-spacing:0;min-width:100%}.pmt th,.pmt td{padding:0;text-align:center;border-top:1px solid var(--bd)}.pmt thead th{border-top:0}
@@ -213,7 +213,7 @@ h1{font-weight:600;letter-spacing:-.4px}
 #fab{background:linear-gradient(145deg,var(--c1),var(--ac));color:#fff;border-radius:18px;box-shadow:0 14px 24px -10px rgba(11,47,59,.6)}
 .row{border-radius:14px}.row button.on{box-shadow:0 4px 10px -4px rgba(11,47,59,.3)}
 @media (min-width:900px){#nav button.on{background:var(--fill)}#nav button svg{padding:0}#nav button.on svg{background:none}}
-#rtn{margin-top:12px;padding:14px 14px 8px}
+#rtn{margin:12px 0;padding:14px 14px 8px}
 #rtn .rth{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;font-weight:800}#rtn .rth span{color:var(--mut);font-weight:700}
 .rti{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 4px;border-top:1px solid var(--bd);background:none;color:var(--fg);font:inherit;font-weight:600;min-height:48px}
 .rti:first-of-type{border-top:0}
@@ -346,8 +346,8 @@ body.reping #rep{position:static!important;overflow:visible!important;background
 <div id="hero"><svg id="rg" viewBox="0 0 220 220" role="img" aria-hidden="true"></svg><div id="rc"><span id="rt"></span><span id="rl"></span></div></div>
 <div id="gl" class="hide"><div class="leg" style="margin:0 0 6px"><span id="glT"></span><b id="glV"></b></div><div class="track"><i id="glB"></i></div></div>
 </div>
-<div class="grid" id="grid"></div>
 <div id="rtn" class="card hide"></div>
+<div class="grid" id="grid"></div>
 <div class="panel hide" id="timer">
 <b id="tName"></b><div class="clock" id="clock"></div>
 <div class="ctl2"><button id="pause"></button><button id="stop"></button></div>
@@ -975,7 +975,7 @@ var PLY=new Date().getFullYear(),POPEN=false,pEdit=null,pDel=null,pIdea={},pDraf
 function PLXX(){return PLX[L]||PLX.en}
 function pList(){return PLANS[PLY]||(PLANS[PLY]=[])}
 var PV=(function(){try{return localStorage.getItem("nizam_pv")||"c"}catch(e){return"c"}})(),PM={y:new Date().getFullYear(),m:new Date().getMonth()},pSel=null,pScr=1,pMAdd=false;
-var PVX={en:{c:"Spheres",l:"List",m:"Month",ms:"Daily routines: tick each day of the month.",me:"No routines yet. Add your first one below.",ph:"Add a routine…",none:"Nothing here yet. Add your first item below."},ru:{c:"Сферы",l:"Список",m:"Месяц",ms:"Ежедневные рутины: отмечайте каждый день месяца.",me:"Пока нет рутин. Добавьте первую ниже.",ph:"Добавить рутину…",none:"Пока пусто. Добавьте первую цель ниже."},tr:{c:"Alanlar",l:"Liste",m:"Ay",ms:"Günlük rutinler: ayın her günü tik atın.",me:"Henüz rutin yok. İlkini aşağıdan ekle.",ph:"Rutin ekle…",none:"Henüz boş. İlk hedefi aşağıdan ekle."},ky:{c:"Чөйрөлөр",l:"Тизме",m:"Ай",ms:"Күнүмдүк адаттар: айдын ар бир күнүн белгилеңиз.",me:"Азырынча адаттар жок. Биринчисин төмөндөн кошуңуз.",ph:"Адат кошуу…",none:"Азырынча бош. Биринчи максатты төмөндөн кошуңуз."}};
+var PVX={en:{c:"Spheres",l:"List",m:"Month",ms:"Daily routines: tick each day of the month.",hint:"Tap ↻ next to a goal to make it a daily routine. Routines show up on the home screen every day so you can tick them off.",me:"No routines yet. Add your first one below.",ph:"Add a routine…",none:"Nothing here yet. Add your first item below."},ru:{c:"Сферы",l:"Список",m:"Месяц",ms:"Ежедневные рутины: отмечайте каждый день месяца.",hint:"Нажмите ↻ рядом с целью, чтобы сделать её ежедневной рутиной. Рутины каждый день появляются на главном экране, и их можно отметить галочкой.",me:"Пока нет рутин. Добавьте первую ниже.",ph:"Добавить рутину…",none:"Пока пусто. Добавьте первую цель ниже."},tr:{c:"Alanlar",l:"Liste",m:"Ay",ms:"Günlük rutinler: ayın her günü tik atın.",hint:"Bir hedefin yanındaki ↻ düğmesine basarsan o hedef günlük rutin olur. Rutinler her gün ana ekranda çıkar, oradan tik atabilirsin.",me:"Henüz rutin yok. İlkini aşağıdan ekle.",ph:"Rutin ekle…",none:"Henüz boş. İlk hedefi aşağıdan ekle."},ky:{c:"Чөйрөлөр",l:"Тизме",m:"Ай",ms:"Күнүмдүк адаттар: айдын ар бир күнүн белгилеңиз.",hint:"Максаттын жанындагы ↻ баскычын бассаңыз, ал күнүмдүк адат болот. Адаттар ар күнү башкы экранда чыгат, ошол жерден белгилей аласыз.",me:"Азырынча адаттар жок. Биринчисин төмөндөн кошуңуз.",ph:"Адат кошуу…",none:"Азырынча бош. Биринчи максатты төмөндөн кошуңуз."}};
 function PVXX(){return PVX[L]||PVX.en}
 function pMonthName(){var r;try{r=new Date(PM.y,PM.m,1).toLocaleDateString(L,{month:"long",year:"numeric"})}catch(e){r=PM.y+"-"+pad(PM.m+1)}return r.charAt(0).toUpperCase()+r.slice(1)}
 function pRow(p,x,sx,tag){var t=T[L],st=' style="--c:var(--c'+(p.s+1)+')"';
@@ -998,7 +998,7 @@ var ttl=mo?pMonthName():x.head.replace("{y}",PLY);
 var h='<div class="shd"><button id="pBack">‹ '+sx.back+'</button></div><div class="pyr"><button id="pPrev" aria-label="previous">‹</button><div class="stit">'+(mo?'🗓 ':'🎯 ')+esc(ttl)+'</div><button id="pNext" aria-label="next">›</button></div>';
 h+='<div class="gtabs pvt">'+[["c",v.c],["l",v.l],["m",v.m]].map(function(a){return '<button data-pv="'+a[0]+'" class="'+(PV===a[0]?'on':'')+'">'+a[1]+'</button>'}).join("")+'</div>';
 if(mo)return h+'<p class="mut" style="margin:4px 2px 0">'+v.ms+'</p>'+monthHTML(x,v,sx);
-h+='<p class="mut" style="margin:6px 2px 0">'+x.sub+'</p>'+(all.length?'<p class="mut" style="margin:6px 2px 0;font-weight:700">'+x.done.replace("{d}",dn).replace("{n}",all.length)+'</p>':'');
+h+='<p class="mut" style="margin:6px 2px 0">'+x.sub+'</p><p class="phint">'+v.hint+'</p>'+(all.length?'<p class="mut" style="margin:6px 2px 0;font-weight:700">'+x.done.replace("{d}",dn).replace("{n}",all.length)+'</p>':'');
 if(PV==="l"){var ls=all.slice().sort(function(a,b){return (a.c||0)-(b.c||0)});
 h+='<div class="pcol plist" style="--c:var(--ac)">'+(ls.length?ls.map(function(p){return pRow(p,x,sx,1)}).join(""):'<p class="mut" style="margin:4px 0 8px">'+v.none+'</p>')+pAddForm(x,v,x.ph)+'</div>';return h}
 h+='<div class="pgrid pg5">';
