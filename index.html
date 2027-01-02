@@ -140,6 +140,7 @@ details p.lb{margin-top:4px;padding-left:.6em}details p{margin:12px 0 0 1.3em;li
 .padd{display:flex;gap:6px;margin-top:10px}.padd input{flex:1;min-width:0;padding:9px 11px}.padd button{min-height:42px;padding:6px 12px}
 
 @media (min-width:900px){#plpI{max-width:1700px}.pgrid.pg5{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.pg5 .pcol{padding:10px}.pg5 .pit{gap:5px}.pg5 .pit span{font-size:.88rem}.pg5 .padd{flex-wrap:wrap}.pg5 .padd input{flex:1 1 100%}.pg5 .padd button{flex:1}.pg5 .prt{padding:2px 6px;min-height:30px}.pg5 .pdel{padding:2px 5px}}
+.rnote{display:flex;align-items:flex-start;gap:10px}.rnote .ni{flex:none;font-size:1.15rem;line-height:1.3;color:var(--ac)}.rnote .nt{flex:1;min-width:0}.rnx{flex:none;width:28px;height:28px;min-height:28px;padding:0;border-radius:50%;background:transparent;color:var(--mut);font-size:.95rem}.rinfo{width:26px;height:26px;min-height:26px;padding:0;margin-left:8px;border-radius:50%;background:transparent;color:var(--ac);font-size:1.1rem;vertical-align:middle}
 .phint{margin:8px 0 0;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--ac) 10%,transparent);color:var(--fg);font-size:.88rem;line-height:1.45}.pvt{margin-top:12px}.psn{display:block;font-style:normal;font-size:.72rem;color:var(--mut)}.plist{margin-top:14px}
 .pfa{margin-top:12px}.pfa select{flex:0 1 40%;min-width:0;padding:9px 8px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--fg);font:inherit}
 .pmw{overflow-x:auto;margin-top:14px;background:var(--card);border:1px solid var(--bd);border-radius:14px;-webkit-overflow-scrolling:touch}
@@ -367,7 +368,7 @@ body.reping #rep{position:static!important;overflow:visible!important;background
 <section id="pLearn" class="pg hide"></section>
 <section id="pSet" class="pg hide"></section>
 <section id="pGrp" class="pg hide"></section>
-<section id="pRtn" class="pg hide"><p id="rtNote" class="phint" style="margin-top:0"></p><div id="rtn" class="card"></div></section>
+<section id="pRtn" class="pg hide"><div id="rtNote" class="phint rnote" style="margin-top:0"></div><div id="rtn" class="card"></div></section>
 </main>
 <nav id="nav"></nav>
 <button id="fab" class="hide">+</button>
@@ -1014,10 +1015,11 @@ function rtDone(id){return (RLOG[rtKey()]||[]).indexOf(id)>-1}
 function rtYear(id,y){var n=0,k;y=String(y||new Date().getFullYear());for(k in RLOG)if(k.indexOf(y)===0&&RLOG[k].indexOf(id)>-1)n++;return n}
 function rtToggle(id,k){k=k||rtKey();var a=RLOG[k]||[],i=a.indexOf(id);if(i>-1)a.splice(i,1);else a.push(id);if(a.length)RLOG[k]=a;else delete RLOG[k];save()}
 var RNT={en:"Routines you can’t track with the stopwatch but do regularly. Tick them when you’ve done them.",ru:"Рутины, которые нельзя засечь секундомером, но которые вы делаете регулярно. Отмечайте галочкой, когда сделали.",tr:"Kronometreyle tutamadığın ama düzenli yaptığın rutinler. Yaptığın gün tik at.",ky:"Секундомер менен өлчөй албаган, бирок үзгүлтүксүз аткарган адаттарыңыз. Аткарганда белгилеңиз."};
-function drawRtn(){var el=$("rtn");if(!el)return;var nt=$("rtNote");if(nt)nt.textContent=RNT[L]||RNT.en;var it=rtItems(),x=RTX[L]||RTX.en,v=PVXX(),n=it.filter(function(p){return rtDone(p.i)}).length,go={en:"Monthly table and add routine",ru:"Таблица за месяц и добавить рутину",tr:"Aylık tablo ve rutin ekle",ky:"Айлык таблица жана адат кошуу"}[L]||"Monthly table";el.classList.remove("hide");
-var body=it.length?'<div class="rth"><b>'+x.t+'</b><span>'+n+'/'+it.length+'</span></div>'+it.map(function(p){var dn=rtDone(p.i);return '<button class="rti'+(dn?' on':'')+'" style="--c:'+(p.n?'var(--ac)':'var(--c'+(p.s+1)+')')+'" data-rt="'+ea(p.i)+'"><i class="rck"></i><span>'+esc(p.x)+'</span><em>'+rtYear(p.i)+' '+x.d+'</em></button>'}).join(""):'<div class="rth"><b>'+x.t+'</b></div><p class="mut" style="margin:6px 0 10px">'+v.me+'</p>';
+function drawRtn(){var el=$("rtn");if(!el)return;var nt=$("rtNote"),rnOff=false;try{rnOff=localStorage.getItem("nizam_rtnote")==="0"}catch(e){}if(nt){nt.classList.toggle("hide",rnOff);nt.innerHTML='<span class="ni">ⓘ</span><span class="nt">'+esc(RNT[L]||RNT.en)+'</span><button class="rnx" data-rn="x" aria-label="close">✕</button>'}var it=rtItems(),x=RTX[L]||RTX.en,v=PVXX(),n=it.filter(function(p){return rtDone(p.i)}).length,go={en:"Monthly table and add routine",ru:"Таблица за месяц и добавить рутину",tr:"Aylık tablo ve rutin ekle",ky:"Айлык таблица жана адат кошуу"}[L]||"Monthly table";el.classList.remove("hide");
+var inf=rnOff?'<button class="rinfo" data-rn="o" aria-label="info">ⓘ</button>':'';
+var body=it.length?'<div class="rth"><b>'+x.t+inf+'</b><span>'+n+'/'+it.length+'</span></div>'+it.map(function(p){var dn=rtDone(p.i);return '<button class="rti'+(dn?' on':'')+'" style="--c:'+(p.n?'var(--ac)':'var(--c'+(p.s+1)+')')+'" data-rt="'+ea(p.i)+'"><i class="rck"></i><span>'+esc(p.x)+'</span><em>'+rtYear(p.i)+' '+x.d+'</em></button>'}).join(""):'<div class="rth"><b>'+x.t+inf+'</b></div><p class="mut" style="margin:6px 0 10px">'+v.me+'</p>';
 el.innerHTML=body+'<button id="rtGo" class="rtgo">'+go+'</button>'}
-document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("#rtGo")){PV="m";pScr=1;openPlan()}});
+document.addEventListener("click",function(e){var c=e.target.closest&&e.target.closest("[data-rn]");if(c){try{localStorage.setItem("nizam_rtnote",c.dataset.rn==="x"?"0":"1")}catch(x){}drawRtn();return}if(e.target.closest&&e.target.closest("#rtGo")){PV="m";pScr=1;openPlan()}});
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-rt]");if(!b)return;rtToggle(b.dataset.rt);drawRtn()});
 function drawPlan(){if(!POPEN)return;var w=document.querySelector("#plp .pmw"),sl=w?w.scrollLeft:0,rt=$("plp"),st=rt.scrollTop;$("plpI").innerHTML=planHTML();rt.scrollTop=st;var n=document.querySelector("#plp .pmw");if(n){if(pScr){pScr=0;var c=n.querySelector("th.tdy");n.scrollLeft=c?Math.max(0,c.offsetLeft-n.clientWidth/2+15):0}else n.scrollLeft=sl}}
 function pFind(id){for(var y in PLANS){var l=PLANS[y]||[];for(var i=0;i<l.length;i++)if(l[i].i===id)return l[i]}return null}
