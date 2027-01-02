@@ -25,25 +25,25 @@ language plpgsql stable security definer set search_path = public as $$
 begin
   if auth.uid() is null then raise exception 'not signed in'; end if;
   if p_to <= p_from or p_to - p_from > 32 * 86400000::bigint then raise exception 'bad range'; end if;
-  return (select coalesce(jsonb_agg(x order by x.t desc, x.nm), '[]') from (
-    select (p.id = auth.uid()) as me,
-           coalesce(nullif(btrim(coalesce(btrim(p.first_name), '') ||
-             coalesce(' ' || left(nullif(btrim(p.last_name), ''), 1) || '.', '')), ''), '—') as nm,
-           sum(e.seconds)::bigint as t,
-           jsonb_build_array(
-             coalesce(sum(e.seconds) filter (where e.sphere = 0), 0),
-             coalesce(sum(e.seconds) filter (where e.sphere = 1), 0),
-             coalesce(sum(e.seconds) filter (where e.sphere = 2), 0),
-             coalesce(sum(e.seconds) filter (where e.sphere = 3), 0),
-             coalesce(sum(e.seconds) filter (where e.sphere = 4), 0)) as s
-    from entries e
-    join profiles p on p.id = e.user_id
-    where not e.deleted and e.ended_at >= p_from and e.ended_at < p_to
-
-    group by p.id, p.first_name, p.last_name
-    having sum(e.seconds) > 0
-    order by t desc
-    limit 10) x);
+  return (select coalesce(jsonb_agg(jsonb_build_object('me', z.me, 'nm', z.nm, 't', z.t, 's', z.s, 'rk', z.rk) order by z.rk), '[]') from (
+    select r.* from (
+      select a.*, row_number() over (order by a.t desc, a.nm) as rk from (
+        select (p.id = auth.uid()) as me,
+               coalesce(nullif(btrim(coalesce(btrim(p.first_name), '') ||
+                 coalesce(' ' || left(nullif(btrim(p.last_name), ''), 1) || '.', '')), ''), '—') as nm,
+               sum(e.seconds)::bigint as t,
+               jsonb_build_array(
+                 coalesce(sum(e.seconds) filter (where e.sphere = 0), 0),
+                 coalesce(sum(e.seconds) filter (where e.sphere = 1), 0),
+                 coalesce(sum(e.seconds) filter (where e.sphere = 2), 0),
+                 coalesce(sum(e.seconds) filter (where e.sphere = 3), 0),
+                 coalesce(sum(e.seconds) filter (where e.sphere = 4), 0)) as s
+        from entries e
+        join profiles p on p.id = e.user_id
+        where not e.deleted and e.ended_at >= p_from and e.ended_at < p_to
+        group by p.id, p.first_name, p.last_name
+        having sum(e.seconds) > 0) a) r
+    where r.rk <= 10 or r.me) z);
 end $$;
 
 revoke all on function public.my_lb(), public.set_lb(boolean), public.leaderboard(bigint, bigint) from public, anon;
